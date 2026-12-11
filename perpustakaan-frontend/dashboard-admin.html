@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Admin - Perpustakaan</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="dashboard">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+        <div class="sidebar-header">
+    <i class="fas fa-book-open"></i>
+    <h2>Perpustakaan</h2>
+    <p id="userInfo">Admin</p>
+</div>
+        <ul class="sidebar-menu">
+            <li><a href="#" class="active" onclick="showSection('dashboard')">
+                <i class="fas fa-home"></i> Dashboard
+            </a></li>
+            <li><a href="#" onclick="showSection('buku')">
+                <i class="fas fa-book"></i> Manajemen Buku
+            </a></li>
+            <li><a href="#" onclick="showSection('anggota')">
+                <i class="fas fa-users"></i> Manajemen Anggota
+            </a></li>
+            <li><a href="#" onclick="showSection('peminjaman')">
+                <i class="fas fa-exchange-alt"></i> Peminjaman
+            </a></li>
+            <li><a href="#" onclick="showSection('laporan')">
+                <i class="fas fa-chart-bar"></i> Laporan
+            </a></li>
+            <li><a href="#" onclick="showSection('denda')">
+            <i class="fas fa-money-bill-wave"></i> Kelola Denda
+            </a></li>
+        </ul>
+        <div class="sidebar-footer">
+            <a href="#" onclick="logout()">
+                <i class="fas fa-sign-out-alt"></i> Logout
+            </a>
+        </div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="main-content">
+
+        <!-- DASHBOARD SECTION -->
+<div id="section-dashboard" class="section active">
+
+    <!-- Welcome Banner -->
+    <div class="welcome-banner">
+        <i class="fas fa-hand-wave"></i>
+        <div>
+            <h2>Selamat Datang, <span id="welcomeName">Admin</span>!</h2>
+            <p id="tanggalHari"></p>
+        </div>
+    </div>
+
+    <!-- Statistik Cards -->
+    <div class="cards-grid">
+        <div class="card">
+            <div class="card-icon blue"><i class="fas fa-book"></i></div>
+            <h3 id="totalBuku">0</h3>
+            <p>Total Buku</p>
+        </div>
+        <div class="card">
+            <div class="card-icon green"><i class="fas fa-users"></i></div>
+            <h3 id="totalAnggota">0</h3>
+            <p>Total Anggota</p>
+        </div>
+        <div class="card">
+            <div class="card-icon yellow"><i class="fas fa-exchange-alt"></i></div>
+            <h3 id="totalDipinjam">0</h3>
+            <p>Sedang Dipinjam</p>
+        </div>
+        <div class="card">
+            <div class="card-icon red"><i class="fas fa-exclamation-triangle"></i></div>
+            <h3 id="totalTerlambat">0</h3>
+            <p>Terlambat</p>
+        </div>
+    </div>
+
+    <!-- Dashboard Grid -->
+    <div class="dashboard-grid">
+
+        <!-- KIRI -->
+        <div class="dashboard-left">
+
+            <!-- Peminjaman Terbaru -->
+            <div class="table-container">
+                <div class="table-header">
+                    <h3>Peminjaman Terbaru</h3>
+                </div>
+                <div id="recentPeminjaman">
+                    <p style="color:rgba(255,255,255,0.3); text-align:center; padding:20px;">
+                        Memuat data...
+                    </p>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- KANAN -->
+        <div class="dashboard-right">
+
+            <!-- Quick Action -->
+            <div class="table-container">
+                <div class="table-header">
+                    <h3>Quick Action</h3>
+                </div>
+                <div class="quick-action-grid" style="padding: 10px 0;">
+                    <a class="quick-action-btn" onclick="showSection('buku')">
+                        <i class="fas fa-book"></i>
+                        <span>Manajemen Buku</span>
+                    </a>
+                    <a class="quick-action-btn" onclick="showSection('anggota')">
+                        <i class="fas fa-users"></i>
+                        <span>Manajemen Anggota</span>
+                    </a>
+                    <a class="quick-action-btn" onclick="showSection('peminjaman')">
+                        <i class="fas fa-exchange-alt"></i>
+                        <span>Peminjaman</span>
+                    </a>
+                    <a class="quick-action-btn" onclick="showSection('denda')">
+                        <i class="fas fa-money-bill-wave"></i>
+                        <span>Kelola Denda</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Anggota Teraktif -->
+            <div class="table-container">
+                <div class="table-header">
+                    <h3>Anggota Teraktif</h3>
+                </div>
+                <div id="topAnggota" style="padding: 5px 0;">
+                    <p style="color:rgba(255,255,255,0.3); text-align:center; padding:20px;">
+                        Memuat data...
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+        <!-- BUKU SECTION -->
+        <div id="section-buku" class="section">
+            <div class="page-header">
+                <h1>Manajemen Buku</h1>
+                <p>Kelola data koleksi buku perpustakaan</p>
+            </div>
+
+            <div class="form-container">
+                <h3 id="formBukuTitle">Tambah Buku</h3>
+                <input type="hidden" id="bukuId">
+                <div class="form-row">
+                    <div class="form-group-dash">
+                        <label>Kode Buku</label>
+                        <input type="text" id="kodeBuku" placeholder="Masukkan kode buku">
+                    </div>
+                    <div class="form-group-dash">
+                        <label>Judul</label>
+                        <input type="text" id="judulBuku" placeholder="Masukkan judul buku">
+                    </div>
+                    <div class="form-group-dash">
+                        <label>Pengarang</label>
+                        <input type="text" id="pengarangBuku" placeholder="Masukkan pengarang">
+                    </div>
+                    <div class="form-group-dash">
+                        <label>Stok</label>
+                        <input type="number" id="stokBuku" placeholder="Masukkan stok">
+                    </div>
+                </div>
+                <div style="display:flex; gap:10px;">
+                    <button class="btn btn-primary" onclick="saveBuku()">
+                        <i class="fas fa-save"></i> Simpan
+                    </button>
+                    <button class="btn btn-danger" onclick="clearFormBuku()">
+                        <i class="fas fa-times"></i> Bersihkan
+                    </button>
+                </div>
+            </div>
+
+            <div class="table-container">
+                <div class="table-header">
+                    <h3>Daftar Buku</h3>
+                    <input type="text" class="search-input" placeholder="🔍 Cari buku..." oninput="filterBuku(this.value)">
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Kode</th>
+                            <th>Judul</th>
+                            <th>Pengarang</th>
+                            <th>Stok</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tableBuku"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ANGGOTA SECTION -->
+        <div id="section-anggota" class="section">
+            <div class="page-header">
+                <h1>Manajemen Anggota</h1>
+                <p>Kelola data anggota perpustakaan</p>
+            </div>
+
+            <div class="form-container">
+                <h3>Update Data Anggota</h3>
+                <input type="hidden" id="anggotaId">
+                <div class="form-row">
+    <div class="form-group-dash">
+        <label>Nama</label>
+        <input type="text" id="namaAnggota" placeholder="Masukkan nama">
+    </div>
+    <div class="form-group-dash">
+        <label>Alamat</label>
+        <input type="text" id="alamatAnggota" placeholder="Masukkan alamat">
+    </div>
+    <div class="form-group-dash">
+        <label>No HP</label>
+        <input type="text" id="noHpAnggota" placeholder="Masukkan no HP">
+    </div>
+    <div class="form-group-dash">
+    <label>Email</label>
+    <input type="email" id="emailAnggota" placeholder="Masukkan email">
+    </div>
+</div>
+                <div style="display:flex; gap:10px;">
+                    <button class="btn btn-primary" onclick="saveAnggota()">
+                        <i class="fas fa-save"></i> Simpan
+                    </button>
+                    <button class="btn btn-danger" onclick="clearFormAnggota()">
+                        <i class="fas fa-times"></i> Bersihkan
+                    </button>
+                </div>
+            </div>
+
+            <div class="table-container">
+                <div class="table-header">
+                    <h3>Daftar Anggota</h3>
+                    <input type="text" class="search-input" placeholder="🔍 Cari anggota..." oninput="filterAnggota(this.value)">
+                </div>
+                <table>
+                  <thead>
+    <tr>
+        <th>Nama</th>
+        <th>Email</th>
+        <th>Alamat</th>
+        <th>No HP</th>
+        <th>Aksi</th>
+    </tr>
+</thead>
+                    <tbody id="tableAnggota"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- PEMINJAMAN SECTION -->
+        <div id="section-peminjaman" class="section">
+            <div class="page-header">
+                <h1>Peminjaman & Pengembalian</h1>
+                <p>Kelola transaksi peminjaman buku</p>
+            </div>
+            <button class="btn btn-primary" style="margin-bottom: 20px;" onclick="kirimReminder()">
+    <i class="fas fa-envelope"></i> Kirim Reminder Deadline
+</button>
+            <div class="form-container">
+    <h3>Pinjam Buku</h3>
+    <div class="form-row">
+        <div class="form-group-dash">
+            <label>Username Anggota</label>
+            <input type="text" id="nimPinjam" placeholder="Masukkan username anggota">
+        </div>
+        <div class="form-group-dash">
+            <label>Kode Buku</label>
+            <input type="text" id="kodePinjam" placeholder="Masukkan kode buku">
+        </div>
+    </div>
+    <button class="btn btn-primary" onclick="pinjamBuku()">
+        <i class="fas fa-hand-holding-heart"></i> Pinjam
+    </button>
+</div>
+
+            <div class="table-container">
+                <div class="table-header">
+                    <h3>Daftar Peminjaman</h3>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Anggota</th>
+                            <th>Buku</th>
+                            <th>Tgl Pinjam</th>
+                            <th>Tgl Kembali</th>
+                            <th>Status</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tablePeminjaman"></tbody>
+                </table>
+            </div>
+        </div>
+
+<!-- DENDA SECTION -->
+<div id="section-denda" class="section">
+    <div class="page-header">
+        <h1>Kelola Denda</h1>
+        <p>Daftar denda keterlambatan pengembalian buku</p>
+    </div>
+    <div class="table-container">
+        <div class="table-header">
+            <h3>Daftar Denda</h3>
+        </div>
+        <table>
+            <thead>
+                <tr>
+                    <th>Nama Anggota</th>
+                    <th>Judul Buku</th>
+                    <th>Tgl Kembali</th>
+                    <th>Tgl Aktual</th>
+                    <th>Jumlah Denda</th>
+                </tr>
+            </thead>
+            <tbody id="tableDenda"></tbody>
+        </table>
+    </div>
+</div>
+
+        <!-- LAPORAN SECTION -->
+<div id="section-laporan" class="section">
+    <div class="page-header">
+        <h1>Laporan Statistik</h1>
+        <p>Ringkasan data perpustakaan</p>
+    </div>
+    <div class="page-header" style="display:flex; justify-content:space-between; align-items:flex-end;">
+    <button class="btn btn-primary" onclick="exportLaporanPDF()">
+        <i class="fas fa-file-pdf"></i> Export PDF
+    </button>
+</div>
+
+    <!-- Statistik Cards -->
+    <div class="cards-grid" style="margin-bottom: 20px;">
+        <div class="card">
+            <div class="card-icon blue"><i class="fas fa-book"></i></div>
+            <h3 id="laporanBuku">0</h3>
+            <p>Total Judul Buku</p>
+        </div>
+        <div class="card">
+            <div class="card-icon green"><i class="fas fa-users"></i></div>
+            <h3 id="laporanAnggota">0</h3>
+            <p>Total Anggota</p>
+        </div>
+        <div class="card">
+            <div class="card-icon yellow"><i class="fas fa-exchange-alt"></i></div>
+            <h3 id="laporanDipinjam">0</h3>
+            <p>Sedang Dipinjam</p>
+        </div>
+        <div class="card">
+            <div class="card-icon red"><i class="fas fa-undo"></i></div>
+            <h3 id="laporanDikembalikan">0</h3>
+            <p>Dikembalikan</p>
+        </div>
+    </div>
+
+    <!-- Bar Chart Peminjaman Per Bulan -->
+    <div class="table-container" style="margin-bottom: 20px;">
+        <div class="table-header">
+            <h3>Peminjaman Per Bulan</h3>
+        </div>
+        <canvas id="chartPeminjaman" height="100"></canvas>
+    </div>
+
+    <!-- Donut + Bar Horizontal -->
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px;">
+        <div class="table-container">
+            <div class="table-header">
+                <h3>Status Peminjaman</h3>
+            </div>
+            <canvas id="chartStatus" height="200"></canvas>
+        </div>
+        <div class="table-container">
+            <div class="table-header">
+                <h3>Buku Terpopuler</h3>
+            </div>
+            <canvas id="chartBukuPopuler" height="200"></canvas>
+        </div>
+    </div>
+
+    <!-- Tabel Ringkasan Denda -->
+    <div class="table-container">
+        <div class="table-header">
+            <h3>Ringkasan Denda Per Anggota</h3>
+        </div>
+        <table>
+            <thead>
+                <tr>
+                    <th>Nama Anggota</th>
+                    <th>Total Denda</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody id="tabelRingkasanDenda"></tbody>
+        </table>
+    </div>
+</div>
+
+    <script src="js/api.js"></script>
+    <script src="js/dashboard-admin.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.28/jspdf.plugin.autotable.min.js"></script>
+</body>
+</html>

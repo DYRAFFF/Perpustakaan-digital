@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daftar - Perpustakaan Kampus</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="login-page">
+
+    <div class="login-container">
+        <div class="login-box">
+            <div class="login-header">
+                <i class="fas fa-user-plus"></i>
+                <h1>Daftar Akun</h1>
+                <p>Buat akun anggota perpustakaan</p>
+            </div>
+
+            <div class="login-form">
+                <div class="form-group">
+                    <label>Nama Lengkap</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-user"></i>
+                        <input type="text" id="nama" placeholder="Masukkan nama lengkap">
+                    </div>
+                </div>
+
+                <div class="form-group">
+    <label>Password</label>
+    <div class="input-wrapper">
+        <i class="fas fa-lock"></i>
+        <input type="password" id="nim" placeholder="Buat password kamu">
+    </div>
+</div>
+
+                <div class="form-group">
+                    <label>Alamat</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <input type="text" id="alamat" placeholder="Masukkan alamat">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>No HP</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-phone"></i>
+                        <input type="text" id="noHp" placeholder="Masukkan no HP">
+                    </div>
+                </div>
+
+                <div class="form-group">
+    <label>Email</label>
+    <div class="input-wrapper">
+        <i class="fas fa-envelope"></i>
+        <input type="email" id="email" placeholder="Masukkan email aktif">
+    </div>
+</div>
+
+                <button class="btn-login" onclick="register()">
+                    <i class="fas fa-user-plus"></i> Daftar
+                </button>
+
+                <div class="register-link">
+                    Sudah punya akun? <a href="index.html">Login disini</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script>
+        async function register() {
+    const nama = document.getElementById('nama').value;
+    const password = document.getElementById('nim').value;
+    const alamat = document.getElementById('alamat').value;
+    const noHp = document.getElementById('noHp').value;
+    const email = document.getElementById('email').value;
+
+    if (!nama || !password || !email) {
+        alert('Nama, Password dan Email tidak boleh kosong!');
+        return;
+    }
+
+    const res = await api.register({ nama, password, alamat, noHp, email });
+
+    if (res.ok) {
+        alert('Pendaftaran berhasil!' );
+        window.location.href = 'index.html';
+    } else {
+        const msg = await res.text();
+        alert(msg);
+    }
+}
+    </script>
+</body>
+</html>

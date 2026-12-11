@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Anggota - Perpustakaan</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="dashboard">
+
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <i class="fas fa-book-open"></i>
+            <h2>Perpustakaan</h2>
+            <p id="userInfo">Anggota</p>
+        </div>
+        <ul class="sidebar-menu">
+            <li><a href="#" class="active" onclick="showSection('dashboard')">
+                <i class="fas fa-home"></i> Dashboard
+            </a></li>
+            <li><a href="#" onclick="showSection('pinjam')">
+                <i class="fas fa-book-reader"></i> Pinjam Buku
+            </a></li>
+            <li><a href="#" onclick="showSection('riwayat')">
+                <i class="fas fa-history"></i> Riwayat Pinjam
+            </a></li>
+            <li><a href="#" onclick="showSection('denda')">
+                <i class="fas fa-money-bill-wave"></i> Denda Saya
+            </a></li>
+        </ul>
+        <div class="sidebar-footer">
+            <a href="#" onclick="logout()">
+                <i class="fas fa-sign-out-alt"></i> Logout
+            </a>
+        </div>
+    </div>
+
+    <div class="main-content">
+
+        <!-- DASHBOARD -->
+        <div id="section-dashboard" class="section active">
+            <div class="welcome-banner">
+                <i class="fas fa-hand-wave"></i>
+                <div>
+                    <h2>Selamat Datang, <span id="welcomeName">Anggota</span>!</h2>
+                    <p>Lihat riwayat peminjaman buku kamu</p>
+                </div>
+            </div>
+            <div class="cards-grid" style="grid-template-columns: repeat(3, 1fr);">
+                <div class="card">
+                    <div class="card-icon yellow"><i class="fas fa-book-reader"></i></div>
+                    <h3 id="totalDipinjam">0</h3>
+                    <p>Sedang Dipinjam</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon red"><i class="fas fa-exclamation-triangle"></i></div>
+                    <h3 id="totalTerlambat">0</h3>
+                    <p>Terlambat</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon blue"><i class="fas fa-history"></i></div>
+                    <h3 id="totalRiwayat">0</h3>
+                    <p>Total Riwayat</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- PINJAM BUKU -->
+        <div id="section-pinjam" class="section">
+            <div class="page-header">
+                <h1>Pinjam Buku</h1>
+                <p>Masukkan kode buku yang ingin dipinjam</p>
+            </div>
+
+            <div class="form-container" style="max-width: 500px;">
+                <h3>Form Peminjaman</h3>
+                <div class="form-group-dash" style="margin-bottom: 15px;">
+                    <label>Kode Buku</label>
+                    <input type="text" id="kodeBukuPinjam" 
+                        placeholder="Masukkan kode buku" 
+                        style="width:100%; padding:10px 15px; background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1); border-radius:8px; color:white; font-size:13px; outline:none;">
+                </div>
+                <button class="btn btn-primary" style="width:100%; padding:12px;" onclick="pinjamBukuAnggota()">
+                    <i class="fas fa-hand-holding-heart"></i> Pinjam Buku
+                </button>
+            </div>
+
+            <div class="table-container">
+                <div class="table-header">
+                    <h3>Daftar Buku Tersedia</h3>
+                    <input type="text" class="search-input" placeholder="🔍 Cari buku..." oninput="filterBukuAnggota(this.value)">
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Kode</th>
+                            <th>Judul</th>
+                            <th>Pengarang</th>
+                            <th>Stok</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tableBukuAnggota"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- RIWAYAT -->
+        <div id="section-riwayat" class="section">
+            <div class="page-header">
+                <h1>Riwayat Peminjaman</h1>
+                <p>Daftar semua peminjaman buku kamu</p>
+            </div>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Judul Buku</th>
+                            <th>Tgl Pinjam</th>
+                            <th>Tgl Kembali</th>
+                            <th>Tgl Kembali Aktual</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tableRiwayat"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- DENDA -->
+        <div id="section-denda" class="section">
+            <div class="page-header">
+                <h1>Denda Saya</h1>
+                <p>Daftar denda keterlambatan pengembalian buku</p>
+            </div>
+            <div class="table-container">
+                <div class="table-header">
+                    <h3>Daftar Denda</h3>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Judul Buku</th>
+                            <th>Tgl Kembali</th>
+                            <th>Tgl Aktual</th>
+                            <th>Jumlah Denda</th>
+                            <th>Status</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tableDendaAnggota"></tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- MODAL BUKTI PEMINJAMAN -->
+    <div class="modal-overlay" id="modalBukti">
+        <div class="modal-box" style="max-width:400px;">
+            <div id="strukContent">
+                <div style="text-align:center; margin-bottom:20px;">
+                    <i class="fas fa-check-circle" style="font-size:40px; color:#2ecc71;"></i>
+                    <h2 style="color:white; margin-top:10px; font-size:18px;">Peminjaman Berhasil!</h2>
+                </div>
+                <div style="background:rgba(255,255,255,0.05); border-radius:12px; padding:15px; margin-bottom:15px;">
+                    <h3 style="color:#e2b96f; font-size:13px; margin-bottom:12px;">Bukti Peminjaman</h3>
+                    <table style="width:100%; font-size:12px;">
+                        <tr>
+                            <td style="color:rgba(255,255,255,0.5); padding:4px 0;">Nama Buku</td>
+                            <td style="color:white; text-align:right;" id="buktiNamaBuku">-</td>
+                        </tr>
+                        <tr>
+                            <td style="color:rgba(255,255,255,0.5); padding:4px 0;">Pengarang</td>
+                            <td style="color:white; text-align:right;" id="buktiPengarang">-</td>
+                        </tr>
+                        <tr>
+                            <td style="color:rgba(255,255,255,0.5); padding:4px 0;">Nama Peminjam</td>
+                            <td style="color:white; text-align:right;" id="buktiNamaAnggota">-</td>
+                        </tr>
+                        <tr>
+                            <td style="color:rgba(255,255,255,0.5); padding:4px 0;">Tanggal Pinjam</td>
+                            <td style="color:white; text-align:right;" id="buktiTglPinjam">-</td>
+                        </tr>
+                        <tr>
+                            <td style="color:rgba(255,255,255,0.5); padding:4px 0;">Batas Kembali</td>
+                            <td style="color:#e74c3c; text-align:right; font-weight:600;" id="buktiTglKembali">-</td>
+                        </tr>
+                        <tr>
+                            <td style="color:rgba(255,255,255,0.5); padding:4px 0;">Status</td>
+                            <td style="text-align:right;">
+                                <span class="badge badge-warning" id="buktiStatus">Dipinjam</span>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+            <div style="display:flex; gap:10px; margin-top:15px;">
+                <button class="btn btn-success" style="flex:1; padding:12px;" onclick="downloadStruk()">
+                    <i class="fas fa-download"></i> Simpan Gambar
+                </button>
+                <button class="btn btn-primary" style="flex:1; padding:12px;" onclick="tutupModalBukti()">
+                    <i class="fas fa-check"></i> Selesai
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL PILIH PEMBAYARAN -->
+    <div class="modal-overlay" id="modalBayar">
+        <div class="modal-box" style="max-width:400px;">
+            <h3 style="color:#e2b96f; text-align:center; margin-bottom:20px;">
+                💳 Pilih Metode Pembayaran
+            </h3>
+            <p style="color:rgba(255,255,255,0.6); text-align:center; font-size:13px; margin-bottom:20px;">
+                Total Denda: <span id="totalDendaBayar" style="color:#e74c3c; font-weight:700;">Rp 0</span>
+            </p>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:15px; margin-bottom:20px;">
+                <button class="quick-action-btn" onclick="pilihMetode('qris')">
+                    <i class="fas fa-qrcode" style="font-size:30px;"></i>
+                    <span>QRIS</span>
+                </button>
+                <button class="quick-action-btn" onclick="pilihMetode('cash')">
+                    <i class="fas fa-money-bill-wave" style="font-size:30px;"></i>
+                    <span>Cash</span>
+                </button>
+            </div>
+            <button class="btn btn-danger" style="width:100%; padding:12px;" onclick="tutupModalBayar()">
+                <i class="fas fa-times"></i> Batal
+            </button>
+        </div>
+    </div>
+
+    <!-- MODAL QRIS -->
+    <div class="modal-overlay" id="modalQris">
+        <div class="modal-box" style="max-width:350px; text-align:center;">
+            <h3 style="color:#e2b96f; margin-bottom:5px;">Scan QRIS</h3>
+            <p style="color:rgba(255,255,255,0.5); font-size:12px; margin-bottom:15px;">
+                Scan QR code di bawah untuk membayar denda
+            </p>
+            <div style="background:white; padding:15px; border-radius:12px; display:inline-block; margin-bottom:15px;">
+                <img src="qris-dummy.png" width="200" height="200" alt="QRIS">
+            </div>
+            <p style="color:rgba(255,255,255,0.5); font-size:11px; margin-bottom:15px;">
+                Total: <span id="qrisTotalDenda" style="color:#e74c3c; font-weight:700;">Rp 0</span>
+            </p>
+            <div style="display:flex; gap:10px;">
+                <button class="btn btn-danger" style="flex:1; padding:12px;" onclick="kembaliPilihMetode()">
+                    <i class="fas fa-arrow-left"></i> Kembali
+                </button>
+                <button class="btn btn-success" style="flex:1; padding:12px;" onclick="konfirmasiQris()">
+                    <i class="fas fa-check"></i> Sudah Bayar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL CASH -->
+    <div class="modal-overlay" id="modalCash">
+        <div class="modal-box" style="max-width:350px; text-align:center;">
+            <i class="fas fa-money-bill-wave" style="font-size:50px; color:#2ecc71; margin-bottom:15px;"></i>
+            <h3 style="color:white; margin-bottom:10px;">Pembayaran Cash</h3>
+            <p style="color:rgba(255,255,255,0.6); font-size:13px; margin-bottom:10px;">
+                Silakan bayar denda sebesar:
+            </p>
+            <p style="color:#e74c3c; font-size:24px; font-weight:700; margin-bottom:15px;" id="cashTotalDenda">
+                Rp 0
+            </p>
+            <p style="color:rgba(255,255,255,0.5); font-size:12px; margin-bottom:20px; 
+                      background:rgba(255,255,255,0.05); padding:12px; border-radius:8px;">
+                Bayar langsung ke petugas perpustakaan.<br>
+                Petugas akan mengkonfirmasi pembayaran kamu.
+            </p>
+            <button class="btn btn-primary" style="width:100%; padding:12px;" onclick="tutupModalCash()">
+                <i class="fas fa-check"></i> Oke, Mengerti
+            </button>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/dashboard-anggota.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</body>
+</html>

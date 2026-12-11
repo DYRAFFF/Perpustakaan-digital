@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perpustakaan</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="login-page">
+
+    <div class="login-container">
+        <div class="login-box">
+            <div class="login-header">
+                <i class="fas fa-book-open"></i>
+                <h1>Perpustakaan</h1>
+                <p>Library Management System</p>
+            </div>
+
+            <div class="login-form">
+                <div class="form-group">
+                    <label>Username</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-user"></i>
+                        <input type="text" id="username" placeholder="Masukkan username">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Password</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="password" placeholder="Masukkan password">
+                    </div>
+                </div>
+
+                <button class="btn-login" onclick="login()">
+                    <i class="fas fa-sign-in-alt"></i> Sign In
+                </button>
+
+                <div style="text-align:center; margin-top:10px;">
+    <a href="forgot-password.html" style="color:rgba(255,255,255,0.4); font-size:12px; text-decoration:none;">
+        Lupa Password?
+    </a>
+</div>
+
+                <div class="register-link">
+                    Belum punya akun? <a href="register.html">Daftar disini</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script>
+        async function login() {
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+
+            if (!username || !password) {
+                alert('Username dan password tidak boleh kosong!');
+                return;
+            }
+
+            const res = await api.login(username, password);
+
+            if (res.ok) {
+                const user = await res.json();
+                localStorage.setItem('user', JSON.stringify(user));
+
+                if (user.role === 'admin') {
+    window.location.href = 'dashboard-admin.html';
+} else {
+    window.location.href = 'dashboard-anggota.html';
+}
+            } else {
+                alert('Username atau password salah!');
+            }
+        }
+
+        // Enter key untuk login
+        document.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') login();
+        });
+    </script>
+</body>
+</html>

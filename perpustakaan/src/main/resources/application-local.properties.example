@@ -1,0 +1,4 @@
+# Salin file ini menjadi application-local.properties dan isi dengan kredensial Anda
+MAIL_USERNAME=email-anda@gmail.com
+MAIL_PASSWORD=app-password-gmail-anda
+
