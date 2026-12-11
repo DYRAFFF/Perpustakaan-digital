@@ -1,0 +1,4 @@
+# Abaikan Maven Wrapper dari perhitungan bar Languages GitHub (Linguist)
+perpustakaan/mvnw linguist-vendored
+perpustakaan/mvnw.cmd linguist-vendored
+
